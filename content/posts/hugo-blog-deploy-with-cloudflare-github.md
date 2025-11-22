@@ -1,5 +1,5 @@
 +++
-title = "Hugo Blog Deploy With Cloudflare Github"
+title = "Cloudflare搭配Github丝滑搭建Hugo博客"
 date = "2025-11-22T02:11:01+08:00"
 author = "Ed"
 tags = ["瞎捣鼓"]
