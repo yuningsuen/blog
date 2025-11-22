@@ -46,6 +46,13 @@ pagination.pagerSize = 5
 
   ShowCodeCopyButtons = true
   ShowWordCount = true
+  ShowFullContent = false
+  SummaryLength = 10
+  ReadMore = "点我！"
+
+  [params.logo]
+    logoText = "0xed"
+    logoHomeLink = "/"
 
   # whether to show a table of contents
   # can be overridden in a page's front-matter
