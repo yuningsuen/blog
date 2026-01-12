@@ -5,6 +5,7 @@ title= "片刻宁静之后"
 # Remove it if you use the theme as a remote Hugo Module.
 theme = "terminal"
 pagination.pagerSize = 5
+hasCJKLanguage = true
 
 # Required for Chroma and the custom syntax highlighting.
 [markup.highlight]
