@@ -1,0 +1,205 @@
+/* Box model & reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: 'Fira Code', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    'Hiragino Sans GB', monospace;
+  font-size: 1rem;
+  line-height: 1.65;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--fg);
+}
+
+/* ── Typography ─────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+p {
+  margin-bottom: 1.1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
+/* ── Horizontal rule ────────────────────────────────── */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+/* ── Blockquote ─────────────────────────────────────── */
+
+blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 1.25rem 0;
+  padding: 0.5rem 1rem;
+  color: var(--fg2);
+  background-color: var(--bg-soft);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Tables ─────────────────────────────────────────── */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+}
+
+th {
+  background-color: var(--bg1);
+  color: var(--fg1);
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+td {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border);
+  color: var(--fg1);
+}
+
+tr:nth-child(even) td {
+  background-color: var(--bg-soft);
+}
+
+/* ── Lists ──────────────────────────────────────────── */
+
+ul, ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.1rem;
+}
+
+li {
+  margin-bottom: 0.25rem;
+}
+
+/* ── Inline code ────────────────────────────────────── */
+
+code {
+  font-family: 'Fira Code', Monaco, Consolas, 'Ubuntu Mono', monospace;
+  font-size: 0.9em;
+  background-color: var(--code-bg);
+  color: var(--aqua-bright);
+  padding: 0.1em 0.35em;
+  border-radius: 0;
+}
+
+/* ── Code blocks ────────────────────────────────────── */
+
+pre {
+  background-color: var(--bg-hard);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ── Images ─────────────────────────────────────────── */
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  border: 3px solid var(--border);
+}
+
+/* ── Figures ────────────────────────────────────────── */
+
+figure {
+  margin: 1.25rem 0;
+}
+
+figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+/* ── Shared page title ──────────────────────────────── */
+
+.page-title {
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Shared intro text below page titles (section/tag pages) */
+.section-intro {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Misc ───────────────────────────────────────────── */
+
+abbr {
+  cursor: help;
+  text-decoration: underline dotted;
+}
+
+mark {
+  background-color: var(--yellow);
+  color: var(--bg-hard);
+  padding: 0 0.2em;
+}

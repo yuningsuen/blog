@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="{{ $.Site.Language }}" data-theme="{{ $.Site.Params.defaultTheme | default "dark" }}">
+<head>
+  <title>
+    {{- if .IsHome -}}{{ $.Site.Title }}
+    {{- else -}}{{ .Title }} :: {{ $.Site.Title }}
+    {{- end -}}
+  </title>
+  {{ partial "head.html" . }}
+</head>
+<body>
+
+{{/* Determine if this page should have a TOC sidebar (single post pages with headings) */}}
+{{ $hasToc := and .IsPage (not .IsHome) .TableOfContents }}
+
+<div class="site-wrapper{{ if $hasToc }} has-toc{{ end }}">
+  {{ partial "nav.html" . }}
+
+  <main class="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{- if $hasToc -}}
+    {{ partial "toc.html" . }}
+  {{- end -}}
+</div>
+
+{{ partial "footer.html" . }}
+</body>
+</html>

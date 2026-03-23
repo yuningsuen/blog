@@ -1,0 +1,40 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ .Title | markdownify }}</h1>
+    {{ partial "post-meta.html" . }}
+    {{ if .Params.tags }}
+    <div class="post-tags">
+      {{ range .Params.tags }}
+      <a class="tag" href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ partial "cover.html" . }}
+  </header>
+
+  <div class="post-content">
+    {{- with .Content -}}
+      {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" aria-label="Anchor">#</a>${3}` | safeHTML }}
+    {{- end -}}
+  </div>
+
+  {{/* Prev / Next post navigation */}}
+  {{ if or .NextInSection .PrevInSection }}
+  <nav class="post-nav">
+    {{ if .NextInSection }}
+    <a class="post-nav__prev" href="{{ .NextInSection.Permalink }}">
+      <span class="post-nav__label">← newer</span>
+      {{ .NextInSection.Title }}
+    </a>
+    {{ end }}
+    {{ if .PrevInSection }}
+    <a class="post-nav__next" href="{{ .PrevInSection.Permalink }}">
+      <span class="post-nav__label">older →</span>
+      {{ .PrevInSection.Title }}
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,11 @@
+{{ if .TableOfContents }}
+<aside class="toc-sidebar" id="toc-sidebar">
+  <div class="toc-sidebar__inner">
+    <div class="toc-sidebar__title">Contents</div>
+    <div class="toc-sidebar__divider">────────────</div>
+    <nav class="toc-nav" id="toc-nav">
+      {{ .TableOfContents }}
+    </nav>
+  </div>
+</aside>
+{{ end }}

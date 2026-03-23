@@ -1,0 +1,14 @@
+<div class="post-meta">
+  {{- if .Date -}}
+  <time class="post-meta__date" datetime="{{ .Date.Format "2006-01-02" }}">
+    {{- partial "post-date.html" . -}}
+  </time>
+  {{- end -}}
+  {{- with .Params.author -}}
+  <span class="post-meta__author">{{ . }}</span>
+  {{- end -}}
+  {{- if and (.Param "readingTime") (eq (.Param "readingTime") true) -}}
+  <span class="post-meta__reading-time">
+    {{- .ReadingTime }} min ({{ .WordCount }} words)</span>
+  {{- end -}}
+</div>

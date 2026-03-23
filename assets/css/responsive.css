@@ -1,0 +1,158 @@
+/* ── Mobile: ≤ 900px — hide TOC sidebar ─────────────── */
+
+@media (max-width: 900px) {
+  .site-wrapper.has-toc {
+    grid-template-columns: 250px 1fr;
+    grid-template-areas:
+      "nav main"
+      "nav toc";
+  }
+
+  .toc-sidebar {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    background: none;
+    grid-column: 2;
+  }
+
+  .toc-sidebar__inner {
+    position: relative;
+    top: auto;
+    max-height: none;
+    padding: 1rem 1.5rem;
+  }
+}
+
+/* ── Mobile: ≤ 768px — stack layout ────────────────── */
+
+@media (max-width: 768px) {
+  .site-wrapper,
+  .site-wrapper.has-toc {
+    display: block;
+  }
+
+  /* ── Sidebar becomes a top bar ──── */
+  .sidebar {
+    position: relative;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--nav-border);
+    gap: 0.5rem;
+  }
+
+  .sidebar__logo {
+    margin-bottom: 0;
+    flex: 1;
+  }
+
+  .sidebar__divider {
+    display: none;
+  }
+
+  /* Menu: hidden by default, shown when .open */
+  .sidebar__menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    padding: 0.5rem 0 0.25rem;
+    gap: 0;
+  }
+
+  .sidebar__menu.open {
+    display: flex;
+  }
+
+  .sidebar__menu-item a {
+    padding: 0.35rem 0;
+  }
+
+  .theme-toggle {
+    margin-top: 0;
+    order: 2;
+  }
+
+  .sidebar__spacer {
+    display: none;
+  }
+
+  .sidebar__footer {
+    display: none;
+  }
+
+  /* Hamburger: show on mobile */
+  .sidebar__hamburger {
+    display: block;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--fg3);
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+    font-family: inherit;
+    order: 3;
+  }
+
+  /* ── Main content ── */
+  .main-content {
+    padding: 1.5rem 1.25rem;
+  }
+
+  /* ── TOC ── */
+  .toc-sidebar {
+    border-top: 1px solid var(--border);
+  }
+
+  .toc-sidebar__inner {
+    position: relative;
+    top: auto;
+    max-height: none;
+    padding: 1rem 1.25rem;
+  }
+
+  /* ── Timeline: compress columns ── */
+  .timeline-entry {
+    grid-template-columns: 1rem 4.5rem 1fr;
+    gap: 0 0.5rem;
+  }
+
+  .post {
+    max-width: none;
+  }
+}
+
+/* ── Mobile: ≤ 480px — tighten spacing ─────────────── */
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1rem 0.9rem;
+  }
+
+  .post-title {
+    font-size: 1.35rem;
+  }
+
+  .timeline-entry {
+    grid-template-columns: 1rem 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .timeline-dot {
+    grid-row: 1;
+  }
+
+  .timeline-content {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .timeline-date {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 0.8rem;
+    padding-bottom: 0.25rem;
+  }
+}

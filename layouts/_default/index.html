@@ -1,0 +1,36 @@
+{{ define "main" }}
+<div class="timeline-page">
+  <div class="page-title">{{ $.Site.Params.description | default "Posts" }}</div>
+
+  {{ $contentType := $.Site.Params.contentTypeName | default "posts" }}
+  {{ $allPosts := where .Site.RegularPages "Type" $contentType }}
+  {{ $postsByYear := $allPosts.GroupByDate "2006" }}
+
+  {{ range $postsByYear }}
+  <div class="timeline-year-group">
+    <div class="timeline-year-header">
+      <span class="timeline-year-label">── {{ .Key }} ──────────────────────────</span>
+    </div>
+
+    {{ range .Pages }}
+    <article class="timeline-entry">
+      <div class="timeline-dot">├</div>
+      <time class="timeline-date" datetime="{{ .Date.Format "2006-01-02" }}">
+        {{- .Date.Format "01-02" -}}
+      </time>
+      <div class="timeline-content">
+        <a class="timeline-title" href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+        {{ if .Params.tags }}
+        <span class="timeline-tags">
+          {{ range .Params.tags }}
+          <a class="tag" href="{{ (urlize (printf "tags/%s/" .)) | absLangURL }}">#{{ . }}</a>
+          {{ end }}
+        </span>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}

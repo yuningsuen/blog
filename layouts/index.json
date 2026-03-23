@@ -1,0 +1,13 @@
+{{- $pages := where .Site.RegularPages "Type" (.Site.Params.contentTypeName | default "posts") -}}
+{{- $index := slice -}}
+{{- range $pages -}}
+  {{- $index = $index | append (dict
+    "title"       .Title
+    "url"         .Permalink
+    "date"        (.Date.Format "2006-01-02")
+    "description" .Description
+    "tags"        .Params.tags
+    "content"     (.Plain | htmlUnescape)
+  ) -}}
+{{- end -}}
+{{- $index | jsonify -}}

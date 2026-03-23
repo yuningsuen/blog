@@ -1,0 +1,43 @@
+<nav class="sidebar" id="sidebar">
+  {{/* Logo */}}
+  <div class="sidebar__logo">
+    <a href="{{ $.Site.Params.logo.logoHomeLink | default "/" }}">
+      {{- $.Site.Params.logo.logoText | default $.Site.Title -}}
+    </a>
+  </div>
+
+  <div class="sidebar__divider">────────────────</div>
+
+  {{/* Navigation menu */}}
+  <ul class="sidebar__menu" id="sidebar-menu">
+    {{ range $.Site.Menus.main }}
+      {{ $isActive := false }}
+      {{ if eq .URL "/" }}
+        {{ $isActive = eq $.RelPermalink "/" }}
+      {{ else }}
+        {{ $isActive = strings.HasPrefix $.RelPermalink .URL }}
+      {{ end }}
+      <li class="sidebar__menu-item{{ if $isActive }} active{{ end }}">
+        <a href="{{ .URL }}"{{ if .Params.NewTab }} target="_blank" rel="noopener"{{ end }}>{{ .Name }}</a>
+      </li>
+    {{ end }}
+  </ul>
+
+  <div class="sidebar__divider">────────────────</div>
+
+  {{/* Theme toggle — ASCII switch */}}
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
+    <span class="theme-toggle__switch" id="theme-toggle-switch">☽ [──●]</span>
+  </button>
+
+  {{/* Push footer to bottom */}}
+  <div class="sidebar__spacer"></div>
+
+  {{/* Footer */}}
+  <div class="sidebar__footer">
+    © {{ now.Year }} {{ $.Site.Params.author | default "Ed" }}
+  </div>
+
+  {{/* Mobile hamburger (visible only on small screens) */}}
+  <button class="sidebar__hamburger" id="hamburger" aria-label="Toggle menu">☰</button>
+</nav>

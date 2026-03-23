@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="terms-page">
+  <div class="page-title">{{ .Title }}</div>
+
+  {{ with .Content }}
+  <div class="section-intro">{{ . }}</div>
+  {{ end }}
+
+  <ul class="terms-list">
+    {{ $type := .Type }}
+    {{ range $key, $value := .Data.Terms.Alphabetical }}
+      {{ $name := .Name }}
+      {{ $count := .Count }}
+      {{ with $.Site.GetPage (printf "/%s/%s" $type $name) }}
+      <li class="terms-list__item">
+        <a href="{{ .Permalink }}">
+          #{{ .Name }} <span class="terms-list__count">[{{ $count }}]</span>
+        </a>
+      </li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

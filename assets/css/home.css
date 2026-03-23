@@ -1,0 +1,94 @@
+/* ── Home page: timeline ────────────────────────────── */
+
+.timeline-page {
+  padding-top: 0.5rem;
+}
+
+/* ── Year group ─────────────────────────────────────── */
+
+.timeline-year-group {
+  margin-bottom: 1.75rem;
+}
+
+.timeline-year-header {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.timeline-year-label {
+  color: var(--fg3);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ── Timeline entry ─────────────────────────────────── */
+
+.timeline-entry {
+  display: grid;
+  grid-template-columns: 1.5rem 5rem 1fr;
+  gap: 0 0.75rem;
+  align-items: baseline;
+  margin-bottom: 0.55rem;
+  padding-left: 0.25rem;
+}
+
+.timeline-dot {
+  color: var(--bg3);
+  font-size: 0.95rem;
+  user-select: none;
+}
+
+.timeline-date {
+  color: var(--muted);
+  font-size: 0.88rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── Entry content: title + tags ────────────────────── */
+
+.timeline-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.timeline-title {
+  color: var(--fg);
+  text-decoration: none;
+  font-size: 0.97rem;
+  transition: color 0.1s;
+}
+
+.timeline-title:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.3rem;
+}
+
+/* ── Shared tag style ───────────────────────────────── */
+
+.tag {
+  color: var(--blue-bright);
+  font-size: 0.82rem;
+  text-decoration: none;
+  transition: color 0.1s;
+}
+
+[data-theme="light"] .tag {
+  color: var(--blue);
+}
+
+.tag:hover {
+  color: var(--accent);
+  text-decoration: none;
+}

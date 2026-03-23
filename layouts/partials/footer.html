@@ -1,0 +1,9 @@
+{{/* JS bundle */}}
+{{ $toggle := resources.Get "js/theme-toggle.js" }}
+{{ $toc    := resources.Get "js/toc-highlight.js" }}
+{{ $code   := resources.Get "js/code.js" }}
+{{ $menu   := resources.Get "js/menu.js" }}
+{{ $bundle := slice $toggle $toc $code $menu | resources.Concat "bundle.js" | minify | fingerprint }}
+<script src="{{ $bundle.Permalink }}"></script>
+
+{{ partial "extended_footer.html" . }}

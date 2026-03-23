@@ -1,0 +1,105 @@
+/* ── Gruvbox Chroma syntax highlighting ─────────────── */
+/* Requires [markup.highlight] noClasses = false in hugo.toml */
+
+.chroma {
+  background-color: var(--bg-hard);
+  color: var(--fg1);
+}
+
+/* Line numbers */
+.chroma .lnt,
+.chroma .ln  { color: var(--bg3); margin-right: 0.75rem; user-select: none; }
+
+/* Errors */
+.chroma .err { color: var(--red-bright); }
+
+/* Keywords */
+.chroma .k   { color: var(--red-bright); }
+.chroma .kc  { color: var(--purple-bright); }  /* keyword constant */
+.chroma .kd  { color: var(--red-bright); }     /* keyword declaration */
+.chroma .kn  { color: var(--red-bright); }     /* keyword namespace */
+.chroma .kp  { color: var(--red-bright); }     /* keyword pseudo */
+.chroma .kr  { color: var(--red-bright); }     /* keyword reserved */
+.chroma .kt  { color: var(--yellow-bright); }  /* keyword type */
+
+/* Names */
+.chroma .n   { color: var(--fg); }
+.chroma .na  { color: var(--blue-bright); }    /* attribute */
+.chroma .nb  { color: var(--blue-bright); }    /* builtin */
+.chroma .nc  { color: var(--yellow-bright); }  /* class */
+.chroma .no  { color: var(--purple-bright); }  /* constant */
+.chroma .nd  { color: var(--aqua-bright); }    /* decorator */
+.chroma .ni  { color: var(--fg); }             /* entity */
+.chroma .ne  { color: var(--red-bright); }     /* exception */
+.chroma .nf  { color: var(--blue-bright); font-weight: 600; }  /* function */
+.chroma .fm  { color: var(--blue-bright); font-weight: 600; }  /* function magic */
+.chroma .nl  { color: var(--blue-bright); }    /* label */
+.chroma .nn  { color: var(--yellow-bright); }  /* namespace */
+.chroma .nx  { color: var(--fg); }
+.chroma .py  { color: var(--fg); }
+.chroma .nt  { color: var(--red-bright); }     /* tag */
+.chroma .nv  { color: var(--blue-bright); }    /* variable */
+.chroma .vc  { color: var(--blue-bright); }
+.chroma .vg  { color: var(--blue-bright); }
+.chroma .vi  { color: var(--blue-bright); }
+.chroma .vm  { color: var(--blue-bright); }
+
+/* Literals */
+.chroma .l   { color: var(--purple-bright); }
+.chroma .ld  { color: var(--green-bright); }   /* date/string literal */
+.chroma .m   { color: var(--purple-bright); }  /* number */
+.chroma .mb  { color: var(--purple-bright); }  /* binary */
+.chroma .mf  { color: var(--purple-bright); }  /* float */
+.chroma .mh  { color: var(--purple-bright); }  /* hex */
+.chroma .mi  { color: var(--purple-bright); }  /* integer */
+.chroma .il  { color: var(--purple-bright); }
+.chroma .mo  { color: var(--purple-bright); }  /* octal */
+
+/* Strings */
+.chroma .s   { color: var(--green-bright); }
+.chroma .sa  { color: var(--green-bright); }   /* affix */
+.chroma .sb  { color: var(--green-bright); }   /* backtick */
+.chroma .sc  { color: var(--green-bright); }   /* char */
+.chroma .dl  { color: var(--green-bright); }   /* delimiter */
+.chroma .sd  { color: var(--green-bright); }   /* docstring */
+.chroma .s2  { color: var(--green-bright); }   /* double */
+.chroma .se  { color: var(--orange-bright); }  /* escape */
+.chroma .sh  { color: var(--green-bright); }   /* heredoc */
+.chroma .si  { color: var(--orange-bright); }  /* interpol */
+.chroma .sx  { color: var(--green-bright); }   /* other */
+.chroma .sr  { color: var(--aqua-bright); }    /* regex */
+.chroma .s1  { color: var(--green-bright); }   /* single */
+.chroma .ss  { color: var(--green-bright); }   /* symbol */
+
+/* Operators */
+.chroma .o   { color: var(--aqua-bright); }
+.chroma .ow  { color: var(--aqua-bright); font-weight: 600; }  /* word operator */
+
+/* Punctuation */
+.chroma .p   { color: var(--fg2); }
+.chroma .pi  { color: var(--fg2); }
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs  { color: var(--gray); font-style: italic; }
+.chroma .cp,
+.chroma .cpf { color: var(--gray); }
+
+/* Generic */
+.chroma .gd  { color: var(--red-bright); background-color: var(--bg1); }
+.chroma .ge  { font-style: italic; }
+.chroma .gr  { color: var(--red-bright); }
+.chroma .gh  { color: var(--yellow-bright); font-weight: 600; }
+.chroma .gi  { color: var(--green-bright); background-color: var(--bg1); }
+.chroma .gl  { text-decoration: underline; }
+.chroma .go  { color: var(--fg3); }
+.chroma .gp  { color: var(--accent); font-weight: 600; }   /* prompt */
+.chroma .gs  { font-weight: 600; }
+.chroma .gu  { color: var(--blue-bright); }
+.chroma .gt  { color: var(--red-bright); }
+
+/* Text / whitespace */
+.chroma .text { color: var(--fg); }

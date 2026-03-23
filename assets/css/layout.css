@@ -1,0 +1,36 @@
+/* ── Page-level wrapper: CSS Grid ───────────────────── */
+
+html, body {
+  height: 100%;
+}
+
+.site-wrapper {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-areas: "nav main";
+  min-height: 100vh;
+}
+
+/* Three-column layout on article pages with a TOC */
+.site-wrapper.has-toc {
+  grid-template-columns: 250px 1fr 230px;
+  grid-template-areas: "nav main toc";
+}
+
+/* Grid area assignments */
+.sidebar       { grid-area: nav; }
+.main-content  { grid-area: main; }
+.toc-sidebar   { grid-area: toc; }
+
+/* ── Main content area ──────────────────────────────── */
+
+.main-content {
+  min-width: 0;          /* prevent grid blowout from wide content */
+  padding: 2rem 2.5rem;
+}
+
+/* ── Site footer (below grid) ───────────────────────── */
+
+.site-footer {
+  grid-column: 1 / -1;
+}

@@ -1,0 +1,356 @@
+/* ── Article page ───────────────────────────────────── */
+
+.post {
+  max-width: 72ch;
+}
+
+/* ── Post header ────────────────────────────────────── */
+
+.post-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-title {
+  color: var(--accent);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Post metadata ──────────────────────────────────── */
+
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.post-meta__date {
+  color: var(--fg3);
+}
+
+.post-meta__author::before {
+  content: "by ";
+}
+
+.post-meta__reading-time {
+  color: var(--fg4);
+}
+
+/* ── Tags ───────────────────────────────────────────── */
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Cover image ────────────────────────────────────── */
+
+.post-cover {
+  margin-top: 1.25rem;
+  border: 3px solid var(--border);
+  width: 100%;
+}
+
+/* ── Post content typography ────────────────────────── */
+
+.post-content {
+  line-height: 1.75;
+}
+
+.post-content h1,
+.post-content h2,
+.post-content h3,
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+  color: var(--fg);
+}
+
+.post-content h2 {
+  font-size: 1.25rem;
+  border-bottom: 1px dotted var(--border);
+  padding-bottom: 0.3rem;
+}
+
+.post-content h3 {
+  font-size: 1.1rem;
+  color: var(--fg1);
+}
+
+.post-content h2::before {
+  content: "## ";
+  color: var(--bg3);
+  font-weight: 400;
+}
+
+.post-content h3::before {
+  content: "### ";
+  color: var(--bg3);
+  font-weight: 400;
+}
+
+.post-content h4::before {
+  content: "#### ";
+  color: var(--bg3);
+  font-weight: 400;
+}
+
+.post-content p {
+  margin-bottom: 1.1rem;
+}
+
+.post-content ul,
+.post-content ol {
+  margin-bottom: 1.1rem;
+}
+
+.post-content a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.post-content a:hover {
+  color: var(--link-hover);
+}
+
+/* ── Heading anchor links ───────────────────────────── */
+
+.hanchor {
+  color: var(--bg3);
+  text-decoration: none;
+  margin-left: 0.4rem;
+  font-size: 0.85em;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.post-content h1:hover .hanchor,
+.post-content h2:hover .hanchor,
+.post-content h3:hover .hanchor,
+.post-content h4:hover .hanchor,
+.post-content h5:hover .hanchor,
+.post-content h6:hover .hanchor {
+  opacity: 1;
+}
+
+/* ── Code blocks ────────────────────────────────────── */
+
+.post-content .highlight {
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+/* Language title bar (added by code.js) */
+.code-title {
+  background-color: var(--bg1);
+  color: var(--fg3);
+  font-size: 0.78rem;
+  padding: 0.25rem 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.code-title__lang {
+  color: var(--fg4);
+}
+
+/* Copy button (added by code.js) */
+.copy-button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--fg4);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.45rem;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.copy-button:hover {
+  color: var(--fg);
+  border-color: var(--fg3);
+}
+
+/* Chroma-wrapped pre inside .highlight */
+.post-content .highlight pre {
+  border: none;
+  margin: 0;
+  padding: 1rem;
+}
+
+/* ── List page post cards ────────────────────────────── */
+
+.post-card {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.post-card:last-of-type {
+  border-bottom: none;
+}
+
+.post-card__title {
+  font-size: 1.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.post-card__title a {
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.post-card__title a:hover {
+  color: var(--accent);
+}
+
+.post-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+  margin-top: 0.4rem;
+}
+
+/* ── Pagination ─────────────────────────────────────── */
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.pagination a {
+  color: var(--link);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.pagination a:hover {
+  color: var(--fg);
+  border-color: var(--fg3);
+  text-decoration: none;
+}
+
+/* ── Post navigation (prev/next) ────────────────────── */
+
+.post-nav {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.post-nav__prev,
+.post-nav__next {
+  color: var(--link);
+  text-decoration: none;
+  max-width: 45%;
+}
+
+.post-nav__prev:hover,
+.post-nav__next:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.post-nav__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.2rem;
+}
+
+/* ── Tags index ──────────────────────────────────────── */
+
+.terms-page .page-title {
+  margin-bottom: 1.5rem; /* tighter than the default 2rem */
+}
+
+.terms-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.terms-list__item a {
+  display: inline-block;
+  color: var(--fg2);
+  border: 1px solid var(--border);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.1s, border-color 0.1s;
+}
+
+.terms-list__item a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.terms-list__count {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ── 404 page ───────────────────────────────────────── */
+
+.error-page {
+  padding-top: 3rem;
+}
+
+.error-page__code {
+  font-size: 4rem;
+  color: var(--red-bright);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.error-page__message {
+  color: var(--fg3);
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+.error-page__link {
+  color: var(--link);
+  text-decoration: none;
+  border: 1px solid var(--border);
+  padding: 0.3rem 0.75rem;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+
+.error-page__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
