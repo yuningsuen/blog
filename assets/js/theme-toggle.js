@@ -12,6 +12,7 @@
     html.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
     updateSwitch(theme);
+    window.dispatchEvent(new CustomEvent('giscus-set-theme', { detail: theme }));
   }
 
   // Sync display with current theme on page load

@@ -36,5 +36,10 @@
     {{ end }}
   </nav>
   {{ end }}
+
+  {{/* Comments — only on posts, not on standalone pages like About */}}
+  {{ if eq .Type ($.Site.Params.contentTypeName | default "posts") }}
+    {{ partial "comments.html" . }}
+  {{ end }}
 </article>
 {{ end }}

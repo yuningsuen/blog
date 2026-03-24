@@ -23,6 +23,11 @@ hasCJKLanguage = true
   autoCover = true
   # Show reading time and word count on posts
   readingTime = true
+  # Giscus comment system
+  giscusRepo       = "yuningsuen/blog"
+  giscusRepoId     = "R_kgDOQZpkbw"
+  giscusCategory   = "comments"
+  giscusCategoryId = "DIC_kwDOQZpkb84C5JmV"
 
   [params.logo]
     logoText = "片刻宁静之后"
